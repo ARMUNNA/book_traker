@@ -16,7 +16,7 @@ python -m venv .venv
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn main:app --reload
 ```
-তারপর `index.html` খুলুন। API: http://127.0.0.1:8000/docs
+তারপর `frontend/index.html` খুলুন। API: http://127.0.0.1:8000/docs
 
 ## Console menu (job sheet)
 ```powershell
