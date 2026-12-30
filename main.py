@@ -8,6 +8,11 @@ from model.book_model import Book  # create_all-এর জন্য এই impor
 from schema import BookCreate, BookUpdate
 from service.book_service import BookService
 
+#next two for render
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+#render
+
 app = FastAPI()
 
 # index.html যেন browser থেকে এই API-কে call করতে পারে
@@ -17,6 +22,11 @@ app.add_middleware(
 
 Base.metadata.create_all(engine)
 app.include_router(router)
+#next two for render
+FRONTEND_DIR = Path(__file__).parent / "frontend"
+app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
+#render
+
 BookService().add_sample_books()
 
 
